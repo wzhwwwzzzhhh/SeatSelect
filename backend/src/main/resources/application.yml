@@ -1,0 +1,27 @@
+# ============================================
+# MySQL 数据库配置（默认激活）
+# 使用前请修改为自己的数据库密码
+# ============================================
+spring:
+  profiles:
+    active: mysql
+
+server:
+  port: 8080
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.seat.selection.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  secret: seat-selection-secret-key-2026-very-long-string-for-security
+  expiration: 86400000
+
+seat:
+  check-in-minutes: 15
+  violation-limit: 3
+  ban-days: 7
+  advance-days: 1

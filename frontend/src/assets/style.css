@@ -1,0 +1,60 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body, #app { height: 100%; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: #2D3748;
+    background: #F7F9FC;
+}
+.page-container { padding: 24px 32px; max-width: 1200px; margin: 0 auto; }
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    border: 1px solid #E2E8F0;
+}
+.text-center { text-align: center; }
+.mt-16 { margin-top: 16px; }
+.mb-16 { margin-bottom: 16px; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+
+.seat-grid { display: grid; gap: 10px; padding: 16px; justify-content: center; }
+.seat-item { width: 64px; height: 64px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid transparent; transition: all 0.2s; font-size: 12px; user-select: none; }
+.seat-available { background: #E8F5E9; border-color: #52B788; color: #2F7D4F; cursor: pointer; }
+.seat-available:hover { background: #C8E6C9; transform: scale(1.08); }
+.seat-occupied { background: #FFF5F5; border-color: #FC8181; color: #C53030; cursor: not-allowed; opacity: 0.7; }
+.seat-mine { background: #EBF4FF; border-color: #6A8CAF; color: #2C5282; cursor: default; }
+.seat-maintenance { background: #F7FAFC; border-color: #CBD5E0; color: #718096; cursor: not-allowed; opacity: 0.5; }
+.seat-selected { background: #FEFCBF; border-color: #D69E2E; color: #975A16; transform: scale(1.08); }
+.seat-label { font-weight: bold; font-size: 13px; }
+.seat-icon { font-size: 10px; margin-top: 2px; }
+
+.el-button--primary { background-color: #6A8CAF !important; border-color: #6A8CAF !important; }
+.el-button--primary:hover { background-color: #5A7A9A !important; border-color: #5A7A9A !important; }
+.el-button--primary.is-plain { color: #6A8CAF !important; background: #EBF4FF !important; border-color: #6A8CAF !important; }
+
+.el-button--success { background-color: #52B788 !important; border-color: #52B788 !important; }
+.el-button--success:hover { background-color: #40916C !important; border-color: #40916C !important; }
+
+.el-button--warning { background-color: #ED8936 !important; border-color: #ED8936 !important; }
+.el-button--warning:hover { background-color: #DD6B20 !important; border-color: #DD6B20 !important; }
+
+.el-button--danger { background-color: #FC8181 !important; border-color: #FC8181 !important; }
+.el-button--danger:hover { background-color: #F56565 !important; border-color: #F56565 !important; }
+
+.el-button--info { background-color: #A0AEC0 !important; border-color: #A0AEC0 !important; }
+.el-button--info:hover { background-color: #718096 !important; border-color: #718096 !important; }
+
+.el-button--primary.is-plain:hover { color: #fff !important; background: #6A8CAF !important; }
+.el-button--success.is-plain { color: #52B788 !important; background: #E8F5E9 !important; border-color: #52B788 !important; }
+.el-button--warning.is-plain { color: #ED8936 !important; background: #FFFAF0 !important; border-color: #ED8936 !important; }
+.el-button--danger.is-plain { color: #FC8181 !important; background: #FFF5F5 !important; border-color: #FC8181 !important; }
+.el-button--info.is-plain { color: #718096 !important; background: #F7FAFC !important; border-color: #CBD5E0 !important; }
+
+.el-tag--success { background: #E8F5E9 !important; border-color: #52B788 !important; color: #2F7D4F !important; }
+.el-tag--danger { background: #FFF5F5 !important; border-color: #FC8181 !important; color: #C53030 !important; }
+.el-tag--warning { background: #FFFAF0 !important; border-color: #ED8936 !important; color: #C05621 !important; }
+.el-tag--info { background: #F7FAFC !important; border-color: #CBD5E0 !important; color: #718096 !important; }

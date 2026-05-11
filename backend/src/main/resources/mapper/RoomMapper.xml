@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.seat.selection.mapper.RoomMapper">
+
+    <resultMap id="BaseResultMap" type="com.seat.selection.entity.Room">
+        <id column="id" property="id"/>
+        <result column="room_name" property="roomName"/>
+        <result column="building" property="building"/>
+        <result column="floor" property="floor"/>
+        <result column="total_seats" property="totalSeats"/>
+        <result column="open_time" property="openTime"/>
+        <result column="close_time" property="closeTime"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT * FROM room WHERE id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT * FROM room ORDER BY building, floor
+    </select>
+
+    <select id="findByBuilding" resultMap="BaseResultMap">
+        SELECT * FROM room WHERE building = #{building} ORDER BY floor
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO room (room_name, building, floor, total_seats, open_time, close_time)
+        VALUES (#{roomName}, #{building}, #{floor}, #{totalSeats}, #{openTime}, #{closeTime})
+    </insert>
+
+    <update id="update">
+        UPDATE room
+        <set>
+            <if test="roomName != null">room_name = #{roomName},</if>
+            <if test="building != null">building = #{building},</if>
+            <if test="floor != null">floor = #{floor},</if>
+            <if test="totalSeats != null">total_seats = #{totalSeats},</if>
+            <if test="openTime != null">open_time = #{openTime},</if>
+            <if test="closeTime != null">close_time = #{closeTime},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM room WHERE id = #{id}
+    </delete>
+
+    <update id="updateTotalSeats">
+        UPDATE room SET total_seats = #{totalSeats} WHERE id = #{id}
+    </update>
+
+</mapper>

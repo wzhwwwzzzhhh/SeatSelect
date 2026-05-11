@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.seat.selection.mapper.ReservationMapper">
+
+    <resultMap id="BaseResultMap" type="com.seat.selection.entity.Reservation">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="seat_id" property="seatId"/>
+        <result column="reserve_date" property="reserveDate"/>
+        <result column="start_hour" property="startHour"/>
+        <result column="end_hour" property="endHour"/>
+        <result column="status" property="status"/>
+        <result column="check_in_time" property="checkInTime"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="cancel_time" property="cancelTime"/>
+    </resultMap>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT * FROM reservation WHERE id = #{id}
+    </select>
+
+    <select id="findByUserId" resultMap="BaseResultMap">
+        SELECT * FROM reservation WHERE user_id = #{userId} ORDER BY create_time DESC
+    </select>
+
+    <select id="findByUserIdAndDate" resultMap="BaseResultMap">
+        SELECT * FROM reservation
+        WHERE user_id = #{userId} AND reserve_date = #{reserveDate}
+        ORDER BY start_hour
+    </select>
+
+    <select id="findBySeatIdAndDate" resultMap="BaseResultMap">
+        SELECT * FROM reservation
+        WHERE seat_id = #{seatId} AND reserve_date = #{reserveDate}
+        AND status IN (1, 2)
+        ORDER BY start_hour
+    </select>
+
+    <select id="findPendingCheckIn" resultMap="BaseResultMap">
+        SELECT * FROM reservation
+        WHERE status = 1
+        AND CONCAT(reserve_date, ' ', LPAD(start_hour, 2, '0'), ':00:00') &lt;= #{deadline}
+    </select>
+
+    <select id="findExpiredReservations" resultMap="BaseResultMap">
+        SELECT * FROM reservation
+        WHERE status IN (1, 2)
+        AND CONCAT(reserve_date, ' ', LPAD(end_hour, 2, '0'), ':00:00') &lt;= #{currentTime}
+    </select>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT * FROM reservation ORDER BY create_time DESC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO reservation (user_id, seat_id, reserve_date, start_hour, end_hour, status)
+        VALUES (#{userId}, #{seatId}, #{reserveDate}, #{startHour}, #{endHour}, 1)
+    </insert>
+
+    <update id="updateStatus">
+        UPDATE reservation SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <update id="updateCheckInTime">
+        UPDATE reservation
+        SET check_in_time = #{checkInTime}, status = 2
+        WHERE id = #{id}
+    </update>
+
+    <update id="cancelReservation">
+        UPDATE reservation
+        SET status = 0, cancel_time = #{cancelTime}
+        WHERE id = #{id} AND status = 1
+    </update>
+
+    <select id="checkTimeConflict" resultType="int">
+        SELECT COUNT(*) FROM reservation
+        WHERE seat_id = #{seatId}
+        AND reserve_date = #{reserveDate}
+        AND status IN (1, 2)
+        AND start_hour &lt; #{endHour}
+        AND end_hour &gt; #{startHour}
+        FOR UPDATE
+    </select>
+
+</mapper>
